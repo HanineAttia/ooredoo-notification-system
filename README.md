@@ -1,6 +1,6 @@
 # 📲 Personalized Telecom Customer Notifications
 
-> Personalized telecom customer notifications: XGBoost predicts the notification category, business rules set the send time, and a RAG pipeline writes bilingual (FR/AR) messages with an offer-ID guardrail. FastAPI · Streamlit · Docker.
+> Personalized telecom customer notifications: XGBoost predicts the notification category, a business rule sets the send time, and a RAG pipeline writes bilingual (FR/AR) messages with an offer-ID guardrail. FastAPI · Streamlit · Docker.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![XGBoost](https://img.shields.io/badge/XGBoost-3.2-orange)
@@ -17,7 +17,7 @@ For each customer, the system returns a **notification package** with:
 - a **category**, one of five: Upsell, Re-engagement, Retention, Informational or New Offer
 - the **best day and hour** to send it
 - a **personalized message** in the customer's preferred language (French or Arabic), built around a real offer from the catalog
-- a **guardrail status** confirming that the message cites an existing offer
+- a **guardrail status** confirming that the message cites an offer it was actually given
 
 It was built during an engineering internship with the Data Science team of a telecom operator's Marketing department (June–August 2026).
 
@@ -25,44 +25,48 @@ It was built during an engineering internship with the Data Science team of a te
 
 ```
                  ┌──────────────────────────┐
- Customer ID ──▶ │  DSO4 · FastAPI backend  │ ◀── Streamlit UI
+ subscriber_id ─▶│  DSO4 · FastAPI backend  │◀── Streamlit UI (HTTP)
                  └────────────┬─────────────┘
                               │ process_customer()
-        ┌─────────────────────┼──────────────────────────┐
-        ▼                     ▼                          ▼
-┌───────────────┐   ┌──────────────────┐   ┌──────────────────────────────┐
-│ DSO1 · XGBoost │   │ DSO2 · Rule-based │   │ DSO3 · RAG generation        │
-│ category (1/5) │──▶│ send day & hour   │──▶│ MiniLM embeddings + ChromaDB │
-└───────────────┘   └──────────────────┘   │ → top-3 offers → Mistral LLM │
-                                           │ → guardrails (offer ID, lang) │
-                                           └──────────────────────────────┘
+        ┌─────────────────────┼───────────────────────────┐
+        ▼                     ▼                           ▼
+┌────────────────┐   ┌───────────────────┐   ┌───────────────────────────────┐
+│ DSO1 · XGBoost │   │ DSO2 · Rule-based │   │ DSO3 · RAG generation         │
+│ category (1/5) │──▶│ send day & hour   │──▶│ MiniLM embeddings + ChromaDB  │
+└────────────────┘   └───────────────────┘   │ → top-3 offers → LLM (Groq)   │
+                                             │ → guardrails (offer ID, lang) │
+                                             └───────────────────────────────┘
 ```
 
 | Module | Role | Approach |
 |---|---|---|
-| **DSO1** | Predict the notification category | XGBoost multiclass classifier (27 features) |
-| **DSO2** | Choose the send time | Business rule by customer type (B2B: Thursday 10:00, B2C: Saturday 19:00) |
-| **DSO3** | Write the message | RAG: `paraphrase-multilingual-MiniLM-L12-v2` + ChromaDB + `mistral-small-latest` |
-| **DSO4** | Serve the system | FastAPI REST API + Streamlit demo UI |
+| **DSO1** | Predict the notification category | XGBoost multiclass classifier (27 features: 11 numeric, 16 categorical) |
+| **DSO2** | Choose the send time | Business rule: most frequent day and hour per customer type (B2B: Thursday 10:00, B2C: Saturday 19:00) |
+| **DSO3** | Write the message | RAG: `paraphrase-multilingual-MiniLM-L12-v2` + ChromaDB (28 offers) + LLM via Groq (`openai/gpt-oss-120b`) |
+| **DSO4** | Serve the system | FastAPI REST API + Streamlit demo UI that calls the API over HTTP |
 
 ### Why a business rule for timing?
 
-A diagnostic compared an XGBoost model against a majority-class baseline. The model gained **under one point** (+0.96 pt for the day, +0.43 pt for the hour). A simple rule by customer type did slightly better, is easy for the business team to read, and needs no retraining, so the rule was kept.
+A diagnostic (`src/dso2_diagnostic.py`) compared an XGBoost model against a majority-class baseline for the send day and the send hour. The model gained **under one point** (+0.96 pt for the day, +0.43 pt for the hour), so there was no real signal to learn. The rule takes the most frequent day and hour for each customer type, is easy for the business team to read, and needs no retraining.
+
+Two extra safety rules apply: any hour between 00:00 and 06:59 is moved to 09:00, and an unknown customer type falls back to Wednesday 12:00.
 
 ### Guardrails (DSO3)
 
-- **Offer-ID check:** the LLM must cite the `offer_id` of an offer it was actually given, which blocks invented offers, prices or durations.
+- **Offer-ID check:** the LLM must end its message with `[offer_id: XXXXX]`, and that ID must belong to one of the 3 offers it was given. This blocks invented offers, prices or durations. The tag is removed before the message is returned.
 - **Language check:** if the message is not in the expected language, it is generated again (up to 3 tries).
 - **Retries:** temporary API errors (429 and 503) are retried with exponential backoff.
+
+If a check fails, the message is not returned (`message: null`) and the status is `REJECTED_SUSPECTED_HALLUCINATION`.
 
 ## Results
 
 | Experiment | Result |
 |---|---|
-| DSO1: category classification | **94.8 % accuracy**, **0.9395 macro-F1** (majority baseline: 33.5 %) |
-| DSO2: send-time diagnostic | ML gain under 1 pt, so the business rule was kept |
-| DSO3: LLM comparison (Mistral Small/Large, Llama 3.3 70B via Groq, Gemini Flash) | Guardrail passed **40/40**; Mistral Small kept for latency under 2 s and short messages |
-| Modular vs. end-to-end LLM (5 customers) | The single LLM showed **mode collapse** (same category for all 5); the modular pipeline found all 5 categories |
+| DSO1: category classification | **94.8 % accuracy**, **0.9395 macro-F1** on a stratified 20 % test set (majority baseline: 33.5 %) |
+| DSO2: send-time diagnostic | ML gain under 1 pt over the baseline, so the business rule was kept |
+| DSO3: LLM comparison, 10 customers × 4 models (Mistral Small, Mistral Large, Llama 3.3 70B via Groq, Gemini Flash) | Guardrail passed **40/40**. Mean latency: Groq 0.8 s, Mistral Small 1.8 s, Mistral Large 2.7 s, Gemini 19.5 s |
+| Modular pipeline vs. single end-to-end LLM (5 customers) | The single LLM showed **mode collapse**: Retention and the same offer for all 5 customers. The modular pipeline gave 4 different categories |
 
 > ⚠️ **Limitation:** the target category follows readable business rules, so the DSO1 score measures how well the model reproduces the label. It does not measure how well the messages work in practice, which would need an A/B test.
 
@@ -72,39 +76,51 @@ A diagnostic compared an XGBoost model against a majority-class baseline. The mo
 .
 ├── config.py                  # Centralized paths
 ├── streamlit_app.py           # Demo UI (DSO4)
+├── show_messages.py           # Prints messages from the Mistral vs. Groq comparison
 ├── api/
 │   ├── main.py                # FastAPI app (DSO4)
 │   └── schemas.py             # Pydantic schemas
 ├── src/
-│   ├── data_prep.py           # Data preparation
+│   ├── data_prep.py           # Data cleaning
 │   ├── dso1_classification.py # Classifier training (DSO1)
 │   ├── inference.py           # Category prediction (DSO1)
 │   ├── dso2_diagnostic.py     # Send-time diagnostic (DSO2)
 │   ├── dso2_business_rule.py  # Send-time rule (DSO2)
 │   ├── dso3_vectorstore.py    # Vector store, query and prompt (DSO3)
-│   ├── dso3_llm.py            # Generation and guardrails (DSO3)
+│   ├── dso3_llm.py            # Mistral generation and guardrails (DSO3)
+│   ├── dso3_llm_groq.py       # Groq generation, used by the pipeline (DSO3)
+│   ├── dso3_llm_gemini.py     # Gemini generation, for comparison only
 │   ├── orchestration.py       # Full pipeline
-│   ├── llm_end_to_end.py      # Monolithic LLM baseline
-│   └── compare_*.py           # Comparison scripts
-├── data/{raw,processed,vectorstore}/
-├── models/                    # DSO1 artifacts
-├── notebooks/                 # EDA and figures
-├── Dockerfile
-├── docker-compose.yml
-└── requirements.txt
+│   ├── llm_end_to_end.py      # Single-LLM baseline
+│   ├── compare_*.py           # Comparison scripts
+│   └── plot_notification_category.py
+├── data/
+│   ├── raw/Offers/            # Offer catalog (JSON)
+│   ├── processed/             # Comparison results and generated packages
+│   └── vectorstore/           # ChromaDB index of the offers
+├── models/                    # DSO1 artifacts (model, encoders, feature list)
+├── Dockerfile.api
+├── Dockerfile.streamlit
+├── compose.yaml
+├── requirements.txt           # API and pipeline
+└── requirements-streamlit.txt # UI only
 ```
 
 ## Getting started
 
 ### Prerequisites
 
-- A Mistral API key
+- A **Groq** API key (used by the pipeline)
+- Optional: Mistral and Gemini API keys, only for the comparison scripts and the end-to-end baseline
+- The cleaned customer dataset at `data/processed/clean_customer_augmented.csv` (not in the repository, see [Data notice](#data-notice))
 - Docker and Docker Compose, **or** Python 3.11
 
 Create a `.env` file at the root of the project:
 
 ```env
-MISTRAL_API_KEY=your_api_key_here
+GROQ_API_KEY=your_groq_key
+MISTRAL_API_KEY=your_mistral_key   # optional
+GEMINI_API_KEY=your_gemini_key     # optional
 ```
 
 ### Option 1: Docker (recommended)
@@ -118,20 +134,33 @@ docker compose up --build
 
 ### Option 2: Local setup
 
+The trained model (`models/`) and the vector store (`data/vectorstore/`) are already in the repository, so you only need to rebuild them if the data changes.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# 1. Train the classifier and build the vector store
-python src/dso1_classification.py
-python src/dso3_vectorstore.py
+# Optional: rebuild everything from the raw data
+python -m src.data_prep
+python -m src.dso1_classification
+python -m src.dso3_vectorstore
 
-# 2. Start the API
+# Start the API
 uvicorn api.main:app --reload --port 8000
+```
 
-# 3. Start the UI (in another terminal)
+To run the UI outside Docker, first change `API_URL` in `streamlit_app.py` to `http://localhost:8000` (the default `http://api:8000` only works inside Docker Compose), then:
+
+```bash
+pip install -r requirements-streamlit.txt
 streamlit run streamlit_app.py
+```
+
+To run the pipeline on 5 sample customers without the API:
+
+```bash
+python -m src.orchestration
 ```
 
 ## API
@@ -139,7 +168,7 @@ streamlit run streamlit_app.py
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/health` | Service status and number of customers loaded |
-| `GET` | `/customers` | Sample of customer IDs (20 by default) |
+| `GET` | `/customers?limit=20` | Sample of customers (`subscriber_id`, `customer_type`, `age`, `client_value`) |
 | `POST` | `/predict/notification` | Runs the full pipeline for one customer |
 
 **Example request**
@@ -147,32 +176,33 @@ streamlit run streamlit_app.py
 ```bash
 curl -X POST http://localhost:8000/predict/notification \
   -H "Content-Type: application/json" \
-  -d '{"customer_id": "CUST_000123"}'
+  -d '{"subscriber_id": 104242}'
 ```
 
 **Example response**
 
 ```json
 {
-  "customer_id": "CUST_000123",
-  "category": "Upsell",
-  "send_day": "Saturday",
-  "send_hour": 19,
-  "language": "fr",
+  "subscriber_id": 104242,
+  "notification_category": "Informational",
+  "scheduled_day": "Saturday",
+  "scheduled_hour": 19,
+  "preferred_language": "Arabic",
   "message": "…",
-  "guardrail_passed": true,
-  "generated_at": "2026-08-20T14:32:10"
+  "guardrail_status": "OK",
+  "generated_at": "2026-08-07T08:48:00"
 }
 ```
 
-The API returns `404` for an unknown customer ID and `500` if the pipeline fails.
+The API returns `404` for an unknown `subscriber_id` and `500` if the pipeline fails.
 
 ## Tech stack
 
 | Layer | Tools |
 |---|---|
 | Data & ML | pandas, NumPy, scikit-learn, XGBoost |
-| RAG | Sentence-Transformers, ChromaDB, Mistral SDK |
+| RAG | Sentence-Transformers, ChromaDB |
+| LLMs | Groq (pipeline); Mistral and Gemini (comparisons) |
 | Serving | FastAPI, Uvicorn, Pydantic |
 | UI | Streamlit |
 | Deployment | Docker, Docker Compose |
@@ -186,7 +216,7 @@ The API returns `404` for an unknown customer ID and `500` if the pipeline fails
 
 ## Data notice
 
-The original customer data and offer catalog are confidential and **are not included** in this repository.
+The customer data (raw and cleaned, about 500,000 rows) is confidential and **is not included** in this repository. The API needs `data/processed/clean_customer_augmented.csv` to start.
 
 ## Author
 
