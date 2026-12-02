@@ -1,0 +1,19 @@
+# Environnement Python
+venv/
+.venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+#secrets
+.env
+
+#notebooks de travail
+notebooks/
+
+#Fichiers locaux
+.vscode/
+
+data/processed/clean_customer_augmented.csv
+data/raw/clients_churn_notifications.csv

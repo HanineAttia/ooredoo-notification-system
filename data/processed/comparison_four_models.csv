@@ -1,0 +1,49 @@
+subscriber_id,provider,notification_category,message,guardrail_status,latency_seconds,generated_at,message_length
+104242,mistral-small,Informational,مرحبا عزيزنا، نتمنى لك يوماً سعيداً! يمكنك الآن الاستمتاع بـ15 جيغا مجاناً لمدة 30 يوماً فقط من خلال البقاء معنا.,OK,1.83,2026-08-17T09:21:58,113
+104242,mistral-large,Informational,"إليك رسالتك الشخصية:
+
+**استفسار مهم؟ نحن معك! احصل الآن على 15 جيغا مجاناً لمدة 30 يوماً، فقط ابق معنا.**",OK,2.46,2026-08-17T09:22:00,105
+104242,groq,Informational,مرحباً بك في Ooredoo تونس! نحن سعداء بتقديم لك عرضًا خاصًا لتبقى على اتصال معنا، حيث يمكنك الحصول على 15 جيغا مجانًا دون أي تكلفة. هذا العرض ساري المفعول لمدة 30 يومًا.,OK,1.08,2026-08-17T09:22:02,168
+104242,gemini,Informational,مرحباً بك في Ooredoo! يسعدنا تواصلك معنا ويسرنا دائماً تقديم أفضل الخدمات لك. ابق معنا واحصل على 15 جيغا مجاناً بسعر 0 دينار وبصلاحية لمدة 30 يوماً.,OK,13.63,2026-08-17T09:22:15,148
+199677,mistral-small,Retention,"Bonjour [Prénom], nous vous remercions de votre fidélité ! Pour vous remercier de rester avec nous, profitez de **15 Go offerts** valables 30 jours, sans frais.",OK,1.48,2026-08-17T09:22:17,160
+199677,mistral-large,Retention,"Nous tenons à vous remercier pour votre fidélité ! Pour vous, **15 Go offerts** valables 30 jours, sans aucun frais. À très vite sur le réseau Ooredoo.",OK,2.03,2026-08-17T09:22:19,151
+199677,groq,Retention,"Nous vous apprécions et souhaitons que vous restiez avec nous. Pour vous remercier de votre fidélité, nous vous offrons 15 Go gratuits. Profitez de cette offre pour continuer à bénéficier de nos services de qualité.",OK,0.7,2026-08-17T09:22:20,215
+199677,gemini,Retention,"Chez Ooredoo, votre fidélité est précieuse. Restez avec nous et recevez 15 Go offerts, valables pendant 30 jours pour 0 TND. Profitez-en dès maintenant !",OK,27.15,2026-08-17T09:22:48,153
+140200,mistral-small,New Offer,"Profitez de 10 Go de données mobiles dès votre activation avec notre offre spéciale ! Pour seulement 10 TND, valable 30 jours, restez connecté sans interruption.",OK,1.47,2026-08-17T09:22:49,161
+140200,mistral-large,New Offer,"Bienvenue chez Ooredoo ! Pour commencer en beauté, nous vous offrons **10 Go** pour seulement **10 TND**, valable 30 jours. Activez dès maintenant et naviguez sans limites !",OK,2.23,2026-08-17T09:22:52,173
+140200,groq,New Offer,"Bienvenue ! Nous sommes ravis de vous accueillir et de vous proposer une offre spécialement conçue pour vous. Profitez de 10 Go dès votre activation pour seulement 10 TND, valable pendant 30 jours.",OK,0.63,2026-08-17T09:22:53,197
+140200,gemini,New Offer,"Bienvenue chez Ooredoo ! Profitez de notre nouvelle offre et bénéficiez de 10 Go dès votre activation pour seulement 10 TND, valable pendant 30 jours. C'est le moment idéal pour rester connecté avec vos proches !",OK,22.16,2026-08-17T09:23:15,212
+132815,mistral-small,Informational,مرحبا، نحن سعداء بمساعدتك! نقدم لك عرض **40 جيغا ومكالمات غير محدودة** بسعر 40 دينارا شهريا للاستمتاع بتصفح فائق السرعة طوال الشهر. لا تفوت هذه الفرصة!,OK,1.97,2026-08-17T09:23:17,151
+132815,mistral-large,Informational,عزيزي العميل، اكتشف عرضنا المميز: 40 جيغا ومكالمات غير محدودة كل شهر بـ40 دينار فقط. استمتع بحرية التواصل والتصفح دون حدود!,OK,3.04,2026-08-17T09:23:20,123
+132815,groq,Informational,مرحباً بك في Ooredoo تونس! إذا كنت تبحث عن خطة توفر لك استقلالية في استخدام الإنترنت ومكالماتك، فنحن نقدم لك عرضًا ممتازًا: استمتع بـ40 جيغا ومكالمات غير محدودة كل شهر بسعر 40 دينار تونسي لمدة 30 يومًا. هذا العرض مناسب لك إذا كنت تستخدم الإنترنت بكثرة وتحتاج إلى مكالمات غير محدودة.,OK,0.87,2026-08-17T09:23:21,282
+132815,gemini,Informational,أهلاً بك في Ooredoo! يسعدنا دائماً إرشادك لأفضل الحلول المناسبة لك لتستمتع بالإنترنت بلا حدود. انتقل إلى Flexi 20 Max واستمتع بـ20 جيغا لمدة شهر مقابل 20 ديناراً فقط.,OK,13.12,2026-08-17T09:23:34,166
+408698,mistral-small,Re-engagement,مرحبا عزيزنا، نتمنى أن نكون عند حسن ظنك! ابق معنا واحصل على 15 جيغا مجاناً لمدة 30 يوماً، هديتنا لك لاستمرار ولائك.,OK,1.87,2026-08-17T09:23:37,115
+408698,mistral-large,Re-engagement,مرحبًا بعودتك! 💙 لنبقى على اتصال: استمتع بـ **15 جيغا مجانًا** لمدة 30 يومًا، فقط ابق معنا.,OK,2.5,2026-08-17T09:23:39,91
+408698,groq,Re-engagement,مرحباً بك مرة أخرى! نقدر عودتك إلينا، ولهذا نقدم لك 15 جيغا مجاناً لمدة 30 يومًا. استمتع بالإنترنت بلا حدود معنا.,OK,0.77,2026-08-17T09:23:40,113
+408698,gemini,Re-engagement,يسرّنا دائماً وجودك معنا في عائلة Ooredoo. ابق معنا واحصل على 15 جيغا مجاناً، صالحة لمدة 30 يوماً وبسعر 0 د.ت. استمتع بتصفح الإنترنت ومشاركة أجمل اللحظات!,OK,15.99,2026-08-17T09:23:56,154
+163281,mistral-small,Upsell,"انتقل إلى **Premium 70** واستمتع بـ100 جيغا من البيانات، لتجربة استخدام أكثر راحة واستقراراً!
+
+سعر العرض 70 دينار لمدة 30 يوماً فقط.",OK,1.93,2026-08-17T09:23:58,132
+163281,mistral-large,Upsell,عزيزي العميل، ننصحك بالترقية إلى **Premium 70** واستمتع بـ**100 جيغا** بأفضل سعر **70 دينار** لمدة 30 يومًا. استفد الآن من تجربة إنترنت أفضل!,OK,4.48,2026-08-17T09:24:03,141
+163281,groq,Upsell,نود أن نقدم لك فرصة لتحسين تجربتك معنا من خلال الانتقال إلى 80 جيغا واستمتاع براحة أكبر في الاستخدام بسعر 55 دينار تونسي لمدة 30 يومًا. هذا العرض يوفر لك مساحة أكبر لاستخدام الإنترنت بكل راحة.,OK,0.8,2026-08-17T09:24:04,192
+163281,gemini,Upsell,"مرحباً بك! هل تبحث عن تجربة إنترنت أفضل ومساحة أكبر للاستخدام؟ 
+
+انتقل إلى Premium 70 واستمتع بـ100 جيغا صالحة لمدة 30 يوماً بسعر 70 ديناراً تونسياً فقط.",OK,13.44,2026-08-17T09:24:18,153
+215759,mistral-small,Retention,Profitez de **15 Go offerts** pour continuer à naviguer sans interruption. Cette offre est valable **30 jours** et ne vous coûte rien.,OK,1.67,2026-08-17T09:24:19,134
+215759,mistral-large,Retention,"Nous tenons à vous remercier pour votre fidélité ! Pour vous, **15 Go offerts** valables 30 jours, sans aucun frais. Ne manquez pas cette opportunité de rester connecté.",OK,2.18,2026-08-17T09:24:22,169
+215759,groq,Retention,"Pour vous remercier de votre fidélité, nous vous proposons une offre exclusive pour vous inciter à rester avec nous. Vous pouvez bénéficier de 15 Go offerts gratuitement pendant 30 jours. C'est notre façon de vous montrer à quel point nous apprécions votre confiance.",OK,0.74,2026-08-17T09:24:23,267
+215759,gemini,Retention,"Chez Ooredoo, votre fidélité est notre priorité. Restez avec nous et recevez 15 Go offerts pour 0 TND, valables pendant 30 jours. Profitez-en dès maintenant pour continuer à surfer sur notre réseau en toute liberté !",OK,51.09,2026-08-17T09:25:14,216
+442317,mistral-small,Upsell,Profitez d’un confort d’utilisation optimal avec **80 Go** à seulement **55 TND** pour 30 jours. Une solution idéale pour naviguer sans limites !,OK,1.74,2026-08-17T09:25:16,145
+442317,mistral-large,Upsell,Boostez votre expérience avec **100 Go** pour seulement **70 TND** valable 30 jours ! Parfait pour surfer sans limites.,OK,2.77,2026-08-17T09:25:19,119
+442317,groq,Upsell,"Pour améliorer votre expérience de navigation, nous vous proposons de passer à 80 Go pour un meilleur confort d'utilisation. Cette offre vous permettra de profiter d'une connexion plus fluide et plus rapide. Avec un prix de 55 TND pour une durée de 30 jours, c'est l'opportunité idéale pour booster votre confort numérique.",OK,0.79,2026-08-17T09:25:20,323
+442317,gemini,Upsell,"Bonjour ! Offrez-vous un maximum de confort et passez à l'offre Premium 70 pour profiter de 100 Go d'Internet. Profitez de cette formule à seulement 70 TND, valable pendant 30 jours.",OK,11.8,2026-08-17T09:25:32,182
+6941,mistral-small,Upsell,مرحبا، نلاحظ أنك تستخدم بياناتك بكثافة. انتقل إلى باقة **Premium 70** واستمتع بـ100 جيغا بسعر 70 دينار لمدة 30 يوم، لتجربة استخدام أكثر راحة.,OK,1.94,2026-08-17T09:25:34,141
+6941,mistral-large,Upsell,عزيزي العميل، ننصحك بالترقية إلى **Premium 70** واستمتع بـ**100 جيغا** بأفضل سعر 70 دينار فقط لمدة 30 يومًا. استغل الفرصة الآن!,OK,2.75,2026-08-17T09:25:37,127
+6941,groq,Upsell,نحن نقترح عليك الترقية إلى خطة أفضل لتلبية احتياجاتك المتزايدة. انتقل إلى 80 جيغا واستمتع براحة أكبر في الاستخدام بسعر 55 دينار تونسي لمدة 30 يومًا.,OK,0.75,2026-08-17T09:25:38,148
+6941,gemini,Upsell,"مرحباً بك! هل ترغب في ترقية خطك والاستمتاع بتجربة إنترنت مميزة؟ 
+
+انتقل إلى Premium 70 واستمتع بـ100 جيغا مقابل 70 د.ت صالحة لمدة 30 يوماً.",OK,13.75,2026-08-17T09:25:52,139
+382311,mistral-small,Retention,مرحبا عزيزنا، نتمنى أن تكون بخير! نقدم لك عرضاً خاصاً لبقائك معنا، حيث يمكنك الحصول على 15 جيغا مجاناً لمدة 30 يوماً. استمتع بتصفح الإنترنت بدون حدود!,OK,1.97,2026-08-17T09:25:54,150
+382311,mistral-large,Retention,عزيزي العميل، نحن نقدر اختيارك لنا! لتقدير ولائك، نقدم لك **15 جيغا مجاناً** لمدة 30 يوماً. ابقَ معنا واستفد الآن!,OK,2.86,2026-08-17T09:25:57,114
+382311,groq,Retention,نحن نقدر استمرارك معنا، ولهذا نقدم لك 15 جيغا مجاناً لمدة 30 يوم. هذا العرض مجاني تمامًا، ولا يوجد أي تكلفة إضافية عليك دفعها. استمتع بوقت أكبر على شبكتنا مع هذه الميزة الإضافية.,OK,0.97,2026-08-17T09:25:58,178
+382311,gemini,Retention,يسعدنا جداً بقاؤك معنا في عائلة Ooredoo. ابق معنا واحصل على 15 جيغا مجاناً بسعر 0 د.ت، صالحة لمدة 30 يوماً. نحن هنا دائماً لتقديم أفضل الخدمات لك!,OK,12.34,2026-08-17T09:26:10,146

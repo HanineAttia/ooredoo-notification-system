@@ -1,0 +1,37 @@
+subscriber_id,provider,notification_category,message,guardrail_status,latency_seconds,generated_at,message_length
+104242,mistral-small,Informational,مرحبا عزيزنا، نود أن نقدم لك 15 جيغا مجاناً لمدة 30 يوماً مقابل البقاء معنا. استمتع ببياناتك دون أي تكلفة إضافية!,OK,1.94,2026-08-10T11:36:20,113.0
+104242,mistral-large,Informational,"إليك رسالتك الشخصية:
+
+**استفسار مهم؟ نحن معك! احصل الآن على 15 جيغا مجاناً لمدة 30 يوماً، واستمر في التواصل دون قلق.**",OK,2.75,2026-08-10T11:36:23,118.0
+104242,groq,Informational,مرحباً بك في Ooredoo تونس! إذا كنت تبحث عن مزيد من المعلومات حول عروضنا الحالية، فنحن نقدم لك فرصة للاستمتاع بمزايا إضافية. ابق معنا واحصل على 15 جيغا مجاناً لمدة 30 يومًا.,OK,1.08,2026-08-10T11:36:24,172.0
+199677,mistral-small,Retention,Profitez de **15 Go offerts** pour rester avec nous ! Cette offre est valable **30 jours** sans frais supplémentaires.,OK,1.37,2026-08-10T11:36:26,118.0
+199677,mistral-large,Retention,"Nous tenons à vous remercier pour votre fidélité ! Pour vous, **15 Go offerts** valables 30 jours, sans aucun frais. Ne manquez pas cette opportunité de rester connecté.",OK,2.95,2026-08-10T11:36:29,169.0
+199677,groq,Retention,"Pour vous remercier de votre fidélité, nous vous proposons une offre exclusive. Restez avec nous et bénéficiez de 15 Go offerts, sans frais supplémentaires, pendant 30 jours. Nous sommes ravis de vous avoir parmi nos clients et nous souhaitons continuer à vous offrir les meilleurs services.",OK,0.86,2026-08-10T11:36:30,291.0
+140200,mistral-small,New Offer,"Profitez de **10 Go** dès votre activation avec notre offre spéciale ! Pour seulement **10 TND**, bénéficiez de données mobiles pendant **30 jours**.",OK,1.54,2026-08-10T11:36:32,149.0
+140200,mistral-large,New Offer,"Bienvenue chez Ooredoo ! Pour commencer en beauté, nous vous offrons **10 Go** pour seulement **10 TND**, valable 30 jours. Activez dès maintenant et naviguez sans limites !",OK,3.09,2026-08-10T11:36:35,173.0
+140200,groq,New Offer,"Bienvenue ! Nous sommes ravis de vous accueillir et de vous proposer une offre spécialement conçue pour vous. Profitez de 10 Go dès votre activation pour seulement 10 TND, valable pendant 30 jours.",OK,0.75,2026-08-10T11:36:36,197.0
+132815,mistral-small,Informational,مرحبا، استمتع ب40 جيغا ومكالمات غير محدودة كل شهر بسعر 40 دينار فقط. العرض صالح لمدة 30 يوما.,OK,1.46,2026-08-10T11:36:37,93.0
+132815,mistral-large,Informational,عزيزي العميل، استمتع بـ40 جيغا ومكالمات غير محدودة كل شهر بسعر 40 دينار فقط. لا تفوت هذه الفرصة واحصل على أفضل تجربة اتصال.,OK,2.92,2026-08-10T11:36:40,123.0
+132815,groq,Informational,مرحباً بك في Ooredoo تونس! إذا كنت تبحث عن خطة إنترنت ومكالمات شاملة، نقدم لك عرضًا مميزًا يتيح لك استمتاع بـ40 جيغا ومكالمات غير محدودة كل شهر بسعر 40 دينار تونسي لمدة 30 يومًا. هذا العرض مناسب لك إذا كنت ترغب في الحصول على كمية كبيرة من البيانات ومكالمات غير محدودة.,OK,0.85,2026-08-10T11:36:42,268.0
+408698,mistral-small,Re-engagement,مرحبا عزيزنا، نتمنى أن تكون بخير! نقدم لك 15 جيغا مجانا لمدة 30 يوم مقابل البقاء معنا.,OK,1.74,2026-08-10T11:36:44,86.0
+408698,mistral-large,,,"ERROR: API error occurred: Status 429. Body: {""object"":""error"",""message"":""Rate limit exceeded"",""type"":""rate_limited"",""param"":null,""code"":""1300"",""raw_status_code"":429}",,2026-08-10T11:36:54,
+408698,groq,Re-engagement,نحن سعداء برؤيتك مرة أخرى! نقدم لك عرضًا خاصًا لجعل تجربتك معنا أكثر إثارة، ابق معنا واحصل على 15 جيغا مجاناً. هذا العرض ساري المفعول لمدة 30 يومًا، لذا لا تفوت هذه الفرصة الرائعة.,OK,0.78,2026-08-10T11:36:55,180.0
+163281,mistral-small,Upsell,مرحبا، نود أن نقدم لك عرض **Premium 70** للاستمتاع بـ100 جيغا من الإنترنت بسعر 70 دينار فقط لمدة 30 يوم. استمتع بتجربة استخدام فائقة السرعة والراحة!,OK,2.3,2026-08-10T11:36:58,148.0
+163281,mistral-large,Upsell,"عزيزي العميل، ننصحك بالترقية إلى **Premium 70** لتستمتع بـ**100 جيغا** بسرعة عالية وبسعر **70 دينار** فقط لمدة **30 يومًا**.
+
+لا تفوّت هذه الفرصة لتحسين تجربتك!",OK,7.32,2026-08-10T11:37:05,160.0
+163281,groq,Upsell,نود أن نقدم لك فرصة لترقية خطك الحالي إلى خطة أكثر شمولاً. انتقل إلى 80 جيغا واستمتع براحة أكبر في الاستخدام مقابل 55 دينار تونسي لمدة 30 يومًا.,OK,0.89,2026-08-10T11:37:06,144.0
+215759,mistral-small,Retention,"Bonjour [Prénom], nous vous remercions de votre fidélité ! Pour vous remercier, nous vous offrons **15 Go gratuits** pour continuer à profiter de nos services. Valable 30 jours.",OK,1.62,2026-08-10T11:37:08,177.0
+215759,mistral-large,Retention,"Nous tenons à vous remercier pour votre fidélité ! Pour vous, **15 Go offerts** valables 30 jours, sans aucun frais. Restez connecté avec Ooredoo.",OK,2.12,2026-08-10T11:37:10,146.0
+215759,groq,Retention,Nous vous remercions de votre fidélité et nous sommes ravis de vous proposer une offre spéciale pour vous inciter à rester avec nous. Vous pouvez bénéficier de 15 Go offerts gratuitement pendant 30 jours. Cette offre est notre façon de vous montrer à quel point nous apprécions votre confiance.,OK,0.95,2026-08-10T11:37:11,294.0
+442317,mistral-small,Upsell,Profitez d’un meilleur confort d’utilisation avec 80 Go de données à seulement 55 TND pour 30 jours. Cette offre vous garantit une expérience fluide et sans interruption.,OK,1.51,2026-08-10T11:37:13,170.0
+442317,mistral-large,Upsell,"Profitez de **100 Go** pour un confort optimal avec notre offre Premium 70 à seulement **70 TND**, valable 30 jours. Parfait pour surfer sans limites !",OK,2.59,2026-08-10T11:37:16,151.0
+442317,groq,Upsell,"Pour améliorer votre expérience de navigation, nous vous proposons de passer à 80 Go pour un meilleur confort d'utilisation. Cela vous permettra de profiter pleinement de vos activités en ligne sans interruption. Avec ce forfait, vous bénéficierez d'une meilleure qualité de service pour seulement 55 TND, valable 30 jours.",OK,0.78,2026-08-10T11:37:17,323.0
+6941,mistral-small,Upsell,مرحبا، نود أن نقدم لك عرض **Premium 70** للاستمتاع بـ100 جيغا بسعر 70 دينار لمدة 30 يوم. استمتع بتجربة استخدام فائقة السرعة والراحة!,OK,1.75,2026-08-10T11:37:19,132.0
+6941,mistral-large,Upsell,"عزيزي العميل، ننصحك بالانتقال إلى **Premium 70** للاستمتاع بـ **100 جيغا** بسرعة فائقة وبسعر **70 دينار** فقط لمدة شهر كامل.
+
+لا تفوت هذه الفرصة لتحسين تجربتك! 😊",OK,4.65,2026-08-10T11:37:23,161.0
+6941,groq,Upsell,نحن نقترح عليك الترقية إلى خطة أفضل لتلبية احتياجاتك المتزايدة. انتقل إلى 80 جيغا واستمتع براحة أكبر في الاستخدام مقابل 55 دينار تونسي لمدة 30 يومًا.,OK,0.75,2026-08-10T11:37:24,149.0
+382311,mistral-small,Retention,نحن نقدر ثقتك بنا! ابق معنا واحصل على 15 جيغا مجاناً لمدة 30 يوماً.,OK,1.66,2026-08-10T11:37:26,67.0
+382311,mistral-large,,,"ERROR: API error occurred: Status 429. Body: {""object"":""error"",""message"":""Rate limit exceeded"",""type"":""rate_limited"",""param"":null,""code"":""1300"",""raw_status_code"":429}",,2026-08-10T11:37:37,
+382311,groq,Retention,نحن نقدر استمرارك معنا، ولهذا نقدم لك 15 جيغا مجاناً لمدة 30 يومًا. هذا العرض مجاني تمامًا، ولا يوجد أي تكلفة إضافية عليك دفعها. استمتع بسرعات الإنترنت دون قلق بشأن النفاذ إلى بياناتك.,OK,0.93,2026-08-10T11:37:38,184.0

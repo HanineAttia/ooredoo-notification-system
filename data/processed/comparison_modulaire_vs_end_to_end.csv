@@ -1,0 +1,6 @@
+subscriber_id,notification_category_modulaire,notification_category_end_to_end,scheduled_day_modulaire,scheduled_day_end_to_end,scheduled_hour_modulaire,scheduled_hour_end_to_end,guardrail_status_modulaire,guardrail_status_end_to_end
+104242,Informational,Retention,Saturday,Wednesday,19,14,OK,OK
+199677,Retention,Retention,Saturday,Wednesday,19,14,OK,OK
+140200,New Offer,Retention,Saturday,Thursday,19,14,OK,OK
+132815,Informational,Retention,Saturday,Wednesday,19,14,OK,OK
+408698,Re-engagement,Retention,Saturday,Wednesday,19,14,OK,OK

@@ -1,0 +1,6 @@
+subscriber_id,notification_category,scheduled_day,scheduled_hour,preferred_language,message,guardrail_status,generated_at
+104242,Informational,Saturday,19,Arabic,مرحبا عزيزنا، نود أن نقدم لك 15 جيغا مجانا لمدة 30 يوم مقابل البقاء معنا. استمتع باتصالك دون قلق!,OK,2026-08-07T08:48:00
+199677,Retention,Saturday,19,French,"Nous vous remercions de votre fidélité ! Pour vous récompenser, profitez de **15 Go offerts** valables 30 jours, sans frais supplémentaires.",OK,2026-08-07T08:48:01
+140200,New Offer,Saturday,19,French,Profitez de 10 Go de données mobiles à seulement 10 TND pour 30 jours dès votre activation. Une offre spéciale pour bien démarrer avec Ooredoo Tunisie !,OK,2026-08-07T08:48:03
+132815,Informational,Saturday,19,Arabic,مرحبا، نحن سعداء بمساعدتك! نقدم لك عرض استمتع بـ40 جيغا ومكالمات غير محدودة كل شهر مقابل 40 دينارا شهريا. هذا العرض سيمنحك حرية أكبر في استخدام البيانات والمكالمات.,OK,2026-08-07T08:48:05
+408698,Re-engagement,Saturday,19,Arabic,مرحبا عزيزنا، نتمنى أن تكون بخير! نود أن نقدم لك هدية مميزة: 15 جيغا مجانا لمدة 30 يوما فقط، ابق معنا و استمتع بخدمتنا الرائعة.,OK,2026-08-07T08:48:07
